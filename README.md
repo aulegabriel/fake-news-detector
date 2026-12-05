@@ -1,7 +1,7 @@
 # Fake News Detection System (NLP + Machine Learning + Flask)
 
 Implementation of *"Design and Implementation of a Machine Learning-Based Fake News Detection
-System Using Natural Language Processing"* (Tersugh Felix Smart, BSU/SC/CMP/22/65223).
+System Using Natural Language Processing"*.
 
 Pipeline (as specified in Chapter 3): **NLTK preprocessing → TF-IDF → Logistic Regression**,
 served through a **Flask** web interface (HTML, CSS, JavaScript).
