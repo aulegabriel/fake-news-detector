@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}About - Fake News Detector{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>About this system</h1>
+  <p>A web-based system that uses Natural Language Processing and machine learning to classify
+     English news text as potentially REAL or FAKE.</p>
+</section>
+
+<div class="layout">
+  <section class="card prose">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Input validation</b> &ndash; the submitted text must contain at least {{ MIN_WORDS }} words.</li>
+      <li><b>Preprocessing</b> &ndash; URLs, punctuation and digits are removed, text is lowercased,
+          tokenised with NLTK, English stop words are removed and words are lemmatised.</li>
+      <li><b>Feature extraction</b> &ndash; the TF-IDF vectoriser fitted on the training data turns
+          the text into a numerical vector: TF-IDF(t,d) = TF(t,d) &times; IDF(t).</li>
+      <li><b>Classification</b> &ndash; the trained Logistic Regression model returns the probability
+          that the text is fake. 50% or more is labelled FAKE, otherwise REAL.</li>
+    </ol>
+    <h2>Limitations</h2>
+    <ul>
+      <li>The model learns from a labelled dataset of mostly US political news (around 2016). It may
+          perform less well on other topics, regions or time periods.</li>
+      <li>It analyses writing patterns only. It does not check facts against live sources, inspect the
+          publisher, images or how the story is shared.</li>
+      <li>Satire, sarcasm and very short text can be misclassified.</li>
+      <li>The result is a screening aid, not proof that a story is true or false.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Tools used</h2>
+    <table class="kv">
+      <tr><th>Python</th><td>Main programming language</td></tr>
+      <tr><th>Flask</th><td>Web application backend</td></tr>
+      <tr><th>HTML / CSS</th><td>Interface structure and styling</td></tr>
+      <tr><th>JavaScript</th><td>Client-side validation and word count</td></tr>
+      <tr><th>Scikit-learn</th><td>TF-IDF, Logistic Regression, evaluation</td></tr>
+      <tr><th>NLTK</th><td>Tokenisation, stop words, lemmatisation</td></tr>
+      <tr><th>Pandas / NumPy</th><td>Dataset handling and numerical work</td></tr>
+    </table>
+  </section>
+</div>
+{% endblock %}

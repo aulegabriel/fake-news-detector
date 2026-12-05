@@ -1,0 +1,108 @@
+{
+  "trained_on": "2026-12-05 06:41",
+  "dataset": {
+    "raw_records": 6335,
+    "empty_text_removed": 36,
+    "duplicates_removed": 240,
+    "final_records": 6059,
+    "class_counts": {
+      "FAKE": 3070,
+      "REAL": 2989
+    }
+  },
+  "split": {
+    "train": 4847,
+    "test": 1212,
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "tfidf": {
+    "ngram_range": "(1, 2)",
+    "min_df": 2,
+    "max_df": 0.7,
+    "sublinear_tf": true,
+    "vocabulary_size": 100000
+  },
+  "logistic_regression": {
+    "C": 100,
+    "solver": "liblinear",
+    "max_iter": 2000
+  },
+  "cross_validation": [
+    {
+      "C": 0.1,
+      "mean_cv_f1": 0.8898
+    },
+    {
+      "C": 1,
+      "mean_cv_f1": 0.9184
+    },
+    {
+      "C": 10,
+      "mean_cv_f1": 0.9352
+    },
+    {
+      "C": 30,
+      "mean_cv_f1": 0.9379
+    },
+    {
+      "C": 100,
+      "mean_cv_f1": 0.9395
+    }
+  ],
+  "train_accuracy": 1.0,
+  "test_metrics": {
+    "accuracy": 0.9471947194719472,
+    "precision": 0.9478827361563518,
+    "recall": 0.9478827361563518,
+    "f1_score": 0.9478827361563518,
+    "confusion_matrix": {
+      "TN": 566,
+      "FP": 32,
+      "FN": 32,
+      "TP": 582
+    },
+    "positive_class": "FAKE"
+  },
+  "top_fake_terms": [
+    "october",
+    "november",
+    "article",
+    "election",
+    "share",
+    "source",
+    "hillary",
+    "however",
+    "via",
+    "oct",
+    "advertisement",
+    "print",
+    "russia",
+    "podesta",
+    "stated"
+  ],
+  "top_real_terms": [
+    "said",
+    "gop",
+    "conservative",
+    "republican",
+    "obama",
+    "tuesday",
+    "cruz",
+    "attack",
+    "say",
+    "president",
+    "fox news",
+    "debate",
+    "convention",
+    "nomination",
+    "state"
+  ],
+  "preprocessing_example": {
+    "original": "You Can Smell Hillary\u2019s Fear. Daniel Greenfield, a Shillman Journalism Fellow at the Freedom Center, is a New York writer focusing on radical Islam. \nIn the final stretch of the election, Hillary Rodham Clinton has gone to war with the FBI. \nThe word \u201cunprecedented\u201d has been thrown around so often this election that it ought to be retired. But it\u2019s still unprecedented for the nominee of a major po",
+    "cleaned": "you can smell hillary s fear daniel greenfield a shillman journalism fellow at the freedom center is a new york writer focusing on radical islam in the final stretch of the election hillary rodham clinton has gone to war with the fbi the word unprecedented has been thrown around so often this election that it ought to be retired but it s still unprecedented for the nominee of a major political par",
+    "preprocessed": "smell hillary fear daniel greenfield shillman journalism fellow freedom center new york writer focusing radical islam final stretch election hillary rodham clinton gone war fbi word unprecedented thrown around often election ought retired still unprecedented nominee major political party war fbi exactly hillary people done coma patient waking watching hour cnn hospital bed would assume fbi directo"
+  },
+  "training_time_seconds": 71.8
+}

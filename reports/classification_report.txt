@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+        REAL     0.9465    0.9465    0.9465       598
+        FAKE     0.9479    0.9479    0.9479       614
+
+    accuracy                         0.9472      1212
+   macro avg     0.9472    0.9472    0.9472      1212
+weighted avg     0.9472    0.9472    0.9472      1212
+
+Confusion matrix (positive = FAKE): TN=566 FP=32 FN=32 TP=582

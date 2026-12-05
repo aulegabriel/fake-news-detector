@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Is this news real or fake?</h1>
+  <p>Paste the text of a news article below. The system cleans the text, converts it into
+     TF-IDF features and uses a trained Logistic Regression model to classify it.</p>
+</section>
+
+<div class="layout">
+  <section class="card">
+    <form id="news-form" method="POST" action="{{ url_for('predict') }}" novalidate>
+      <label for="news_text" class="label">News content</label>
+      <textarea id="news_text" name="news_text" rows="12"
+        maxlength="{{ MAX_CHARS }}" data-min-words="{{ MIN_WORDS }}"
+        placeholder="Type or paste the headline and body of a news article here...">{{ news_text or '' }}</textarea>
+
+      <div class="form-meta">
+        <span id="word-count">0 words</span>
+        <span class="hint">Minimum {{ MIN_WORDS }} words &middot; English text</span>
+      </div>
+
+      <div id="client-error" class="alert alert-error" hidden></div>
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">Analyse News</button>
+        <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+      </div>
+
+      {% if examples %}
+      <div class="examples">
+        <span>Try a sample from the test set:</span>
+        {% for lab, ex in examples.items() %}
+          <button type="button" class="chip" data-example="{{ (ex.title ~ '. ' ~ ex.text) | e }}">{{ lab|title }} sample</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </form>
+  </section>
+
+  <aside class="card result-card {% if result %}{{ result.label|lower }}{% endif %}" id="result">
+    {% if result %}
+      <p class="result-kicker">Classification result</p>
+      <div class="verdict">{{ result.label }} NEWS</div>
+      <p class="confidence">Model confidence: <strong>{{ result.confidence }}%</strong></p>
+
+      <div class="prob">
+        <div class="prob-row"><span>Real</span>
+          <div class="bar"><i class="bar-real" style="width: {{ result.probability_real }}%"></i></div>
+          <b>{{ result.probability_real }}%</b></div>
+        <div class="prob-row"><span>Fake</span>
+          <div class="bar"><i class="bar-fake" style="width: {{ result.probability_fake }}%"></i></div>
+          <b>{{ result.probability_fake }}%</b></div>
+      </div>
+      <p class="small muted">{{ result.word_count }} words analysed</p>
+
+      <a href="{{ url_for('index') }}" class="btn btn-ghost full">Check another news item</a>
+    {% else %}
+      <p class="result-kicker">Classification result</p>
+      <div class="placeholder">
+        <div class="placeholder-icon">?</div>
+        <p>Your result will appear here after you submit a news article.</p>
+      </div>
+    {% endif %}
+    <p class="notice">
+      <strong>Note:</strong> This is an automated prediction based on patterns learned from a
+      labelled news dataset. It is a screening aid, not a replacement for professional
+      fact-checking.
+    </p>
+  </aside>
+</div>
+
+<section class="steps">
+  <div><b>1</b><h3>Validate</h3><p>Empty or very short text is rejected.</p></div>
+  <div><b>2</b><h3>Preprocess</h3><p>Cleaning, lowercasing, tokenisation, stop-word removal, lemmatisation.</p></div>
+  <div><b>3</b><h3>TF-IDF</h3><p>Text becomes a numerical feature vector.</p></div>
+  <div><b>4</b><h3>Classify</h3><p>Logistic Regression predicts REAL or FAKE.</p></div>
+</section>
+{% endblock %}

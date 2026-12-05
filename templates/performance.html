@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Model Performance - Fake News Detector{% endblock %}
+{% block content %}
+{% set m = meta.test_metrics %}
+{% set cm = m.confusion_matrix %}
+<section class="hero">
+  <h1>Model performance</h1>
+  <p>Results of the trained TF-IDF + Logistic Regression model on {{ meta.split.test }} test
+     articles that were never used during training. Positive class: <strong>FAKE</strong>.</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><span>Accuracy</span><b>{{ '%.2f'|format(m.accuracy*100) }}%</b></div>
+  <div class="stat"><span>Precision</span><b>{{ '%.2f'|format(m.precision*100) }}%</b></div>
+  <div class="stat"><span>Recall</span><b>{{ '%.2f'|format(m.recall*100) }}%</b></div>
+  <div class="stat"><span>F1-score</span><b>{{ '%.2f'|format(m.f1_score*100) }}%</b></div>
+</div>
+
+<div class="layout">
+  <section class="card">
+    <h2>Confusion matrix</h2>
+    <table class="cm">
+      <tr><th></th><th>Predicted REAL</th><th>Predicted FAKE</th></tr>
+      <tr><th>Actual REAL</th><td class="ok">TN<br><b>{{ cm.TN }}</b></td><td class="bad">FP<br><b>{{ cm.FP }}</b></td></tr>
+      <tr><th>Actual FAKE</th><td class="bad">FN<br><b>{{ cm.FN }}</b></td><td class="ok">TP<br><b>{{ cm.TP }}</b></td></tr>
+    </table>
+    <p class="small muted">TP: fake news correctly flagged. TN: real news correctly passed.
+      FP: real news wrongly flagged as fake. FN: fake news that was missed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Training details</h2>
+    <table class="kv">
+      <tr><th>Dataset</th><td>fake_or_real_news.csv ({{ meta.dataset.raw_records }} records)</td></tr>
+      <tr><th>After cleaning</th><td>{{ meta.dataset.final_records }} ({{ meta.dataset.class_counts.REAL }} real, {{ meta.dataset.class_counts.FAKE }} fake)</td></tr>
+      <tr><th>Train / test split</th><td>{{ meta.split.train }} / {{ meta.split.test }} (80/20, stratified)</td></tr>
+      <tr><th>TF-IDF vocabulary</th><td>{{ "{:,}".format(meta.tfidf.vocabulary_size) }} terms (unigrams + bigrams)</td></tr>
+      <tr><th>Logistic Regression C</th><td>{{ meta.logistic_regression.C }} (chosen by 5-fold CV)</td></tr>
+      <tr><th>Trained on</th><td>{{ meta.trained_on }}</td></tr>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Charts</h2>
+  <div class="figs">
+    <figure><img src="{{ url_for('figures', filename='performance_metrics.png') }}" alt="Performance metrics chart"><figcaption>Evaluation metrics</figcaption></figure>
+    <figure><img src="{{ url_for('figures', filename='confusion_matrix.png') }}" alt="Confusion matrix"><figcaption>Confusion matrix</figcaption></figure>
+    <figure><img src="{{ url_for('figures', filename='class_distribution.png') }}" alt="Class distribution"><figcaption>Class distribution</figcaption></figure>
+    <figure class="wide"><img src="{{ url_for('figures', filename='top_features.png') }}" alt="Most influential terms"><figcaption>Most influential terms learned by the model</figcaption></figure>
+  </div>
+</section>
+{% endblock %}
